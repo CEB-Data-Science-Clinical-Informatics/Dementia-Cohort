@@ -1395,3 +1395,10 @@ print(tabulate(subtype_transition, headers="keys", tablefmt="github", showindex=
 # | Unspecified (ICD) |        3740 | 688 (18.40%)  | 222 (5.94%)  | 0 (0.00%)   | 39 (1.04%)   | 4 (0.11%)   | 1 (0.03%)   | 18 (0.48%)    | 418 (11.18%)  | 2350 (62.83%)       | 0 (0.00%)           |
 # | Unspecified (med) |        6303 | 1501 (23.81%) | 363 (5.76%)  | 6 (0.10%)   | 61 (0.97%)   | 7 (0.11%)   | 4 (0.06%)   | 22 (0.35%)    | 678 (10.76%)  | 372 (5.90%)         | 3289 (52.18%)       |
 # | Column Total      |       16686 | 5223          | 1391         | 24          | 252          | 76          | 81          | 1415          | 2213          | 2722                | 3289                |
+
+# =============================================================================
+# Input for the MRI subtype harmonization: dementia_mri_harmonization_input.parquet
+# =============================================================================
+from harmonization_input import write_harmonization_input
+
+write_harmonization_input()
