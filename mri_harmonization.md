@@ -41,6 +41,7 @@ flowchart LR
 | [`code/harmonization_input.py`](code/harmonization_input.py) | Writes the ICD-10/medication input. `cohort_identification.py` calls it at the end of the strict stage |
 | [`code/harmonize.py`](code/harmonize.py) | The harmonization. It runs on its own, with the two input files as arguments |
 | [`code/cohort_harmonization.py`](code/cohort_harmonization.py) | Runs `harmonize.py` with the folders of `update_config.py` |
+| [`code/harmonization_figure.py`](code/harmonization_figure.py) | Draws the flowchart (PNG and editable draw.io file) from the log |
 | [`code/update_config.py`](code/update_config.py) | `MRI_LABELS_FILE` and `HARMONIZED_DIR` |
 
 ## Requirements
@@ -613,6 +614,8 @@ The original Approach 1 method is a set of notebooks of the working group. `--no
 Run of 2026-12-11, script version 1.1 (D1 to D3). Inputs: the strict cohort 2010-2025 (15,940 patients) and the MRI labels of the MRI group (reports up to 2025). The run ended with all 16 checks OK.
 
 ### Flowchart
+
+![Harmonization flowchart 2010-2025](images/dataflow/251231/harmonization-251231-rama.png)
 
 | Box | Patients |
 |---|---:|

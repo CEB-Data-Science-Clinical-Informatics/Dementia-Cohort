@@ -61,6 +61,7 @@ The example code used in CEB data warehouse can be found in the code folder.
 |Harmonization input|ICD-10/medication input for the MRI subtype harmonization (called at the end of cohort identification)|[here](code/harmonization_input.py)|
 |Subtype harmonization|Approach 1 harmonization of the ICD-10/medication cohort and the MRI report labels|[here](code/harmonize.py)|
 |Harmonization runner|Runs the harmonization with the folders of the settings file|[here](code/cohort_harmonization.py)|
+|Harmonization flowchart|Draws the harmonization flowchart from the log|[here](code/harmonization_figure.py)|
 
 #### Maplist
 
@@ -88,5 +89,7 @@ More details regarding this and other cohorts can be found [here](https://www.ra
 ## MRI subtype harmonization
 
 After the strict stage, the cohort goes to the MRI group. When the MRI group sends its report labels for the same period, the harmonization gives each patient one subtype from both sources. The 2010-2025 harmonized cohort has 21,282 patients with dementia.
+
+![Harmonization flowchart](images/dataflow/251231/harmonization-251231-rama.png)
 
 Documentation on the harmonization method, with de-identified worked examples, can be found [here](mri_harmonization.md).
