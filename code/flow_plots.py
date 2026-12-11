@@ -7,9 +7,10 @@ Each chart is written twice, from one layout:
     stage           numbers from                           output
     loose           loose/flow_numbers_loose.csv  (new)    loose/flowchart_loose.png
     strict          strict/flow_numbers_strict.csv (2010-) strict/flowchart_strict.png
-    harmonized      harmonized/harmonization.log           harmonized/flowchart_harmonized.png
+    harmonized      harmonized/flow_numbers_harmonized.csv harmonized/flowchart_harmonized.png
 
-flow_figures.write_flow() draws the loose and strict charts; cohort_harmonization.py draws the harmonized chart.
+flow_figures.write_flow() draws all three charts, after it writes the numbers. write_figure() draws the harmonized
+chart straight from harmonization.log (for use without flow_figures.py).
 Standalone: python flow_plots.py <loose|strict|harmonized> <PERIOD>
 """
 
@@ -291,6 +292,9 @@ def draw_flow(stage: str, stage_dir: Path, period: str) -> None:
     if stage == "loose":
         n = csv_numbers(stage_dir / "flow_numbers_loose.csv", "new")
         write_chart(loose_chart(n, period), stage_dir / "flowchart_loose")
+    elif stage == "harmonized":
+        n = csv_numbers(stage_dir / "flow_numbers_harmonized.csv", "combined")
+        write_chart(harmonized_chart(n, f"2010-{period.split('-')[-1]}"), stage_dir / "flowchart_harmonized")
     else:
         n = csv_numbers(stage_dir / "flow_numbers_strict.csv", "combined")
         write_chart(strict_chart(n, f"2010-{period.split('-')[-1]}"), stage_dir / "flowchart_strict")
@@ -306,7 +310,4 @@ def write_figure(harm_dir: Path, period: str) -> None:
 if __name__ == "__main__":
     stage, period = sys.argv[1], sys.argv[2]
     root = Path(__file__).resolve().parents[2] / "data" / "identification" / period
-    if stage == "harmonized":
-        write_figure(root / "harmonized", period)
-    else:
-        draw_flow(stage, root / stage, period)
+    draw_flow(stage, root / stage, period)
