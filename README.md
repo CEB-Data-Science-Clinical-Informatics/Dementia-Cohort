@@ -54,14 +54,22 @@ From the 2010-2026/06 cohort, patients are classified with the v2 subtype labels
 
 The example code used in CEB data warehouse can be found in the code folder.
 
+To run it at another center, set `CENTER_NAME` and the data folders in `code/update_config.py`. Each run writes its flowchart as numbers (`flowchart_numbers_<stage>.txt`), a picture (`flowchart_<stage>.png`) and an editable draw.io file (`flowchart_<stage>.drawio`). The database box of the picture shows `<CENTER_NAME> Database`. The pictures need Chromium or Google Chrome; without it, only the draw.io file is written.
+
+| Run | Picture |
+|---|---|
+| `python code/cohort_identification.py` | `<output folder>/flowchart_strict.png` |
+| `python code/cohort_harmonization.py` | `<output folder>/harmonized/flowchart_harmonized.png` |
+
 |Type|Usage|Link|
 |---|---|---|
 |Cohort identification|Example code for cohort identification, subtype labels (v2), wide and long outputs|[here](code/cohort_identification.py)|
-|Settings|Data delivery, study window, output folder and MRI label file used by the example code|[here](code/update_config.py)|
+|Settings|Center name, data delivery, study window, output folder and MRI label file used by the example code|[here](code/update_config.py)|
 |Harmonization input|ICD-10/medication input for the MRI subtype harmonization (called at the end of cohort identification)|[here](code/harmonization_input.py)|
 |Subtype harmonization|Approach 1 harmonization of the ICD-10/medication cohort and the MRI report labels|[here](code/harmonize.py)|
 |Harmonization runner|Runs the harmonization with the folders of the settings file|[here](code/cohort_harmonization.py)|
-|Flowchart pictures|Draws the flowchart pictures (PNG and draw.io); the harmonization runner uses it|[here](code/flow_plots.py)|
+|Flowchart numbers|Counts each flowchart box with checks; cohort identification and the harmonization runner call it|[here](code/flow_figures.py)|
+|Flowchart pictures|Draws the flowchart pictures (PNG and editable draw.io) from the flowchart numbers|[here](code/flow_plots.py)|
 
 #### Maplist
 

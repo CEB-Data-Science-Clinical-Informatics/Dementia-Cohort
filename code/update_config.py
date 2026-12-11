@@ -10,6 +10,9 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 
+# EDIT: name of your center, shown on the flowchart pictures ("<CENTER_NAME> Database").
+CENTER_NAME = os.environ.get("CENTER_NAME", "Ramathibodi Hospital")
+
 # EDIT: governed data delivery (folders diagnosis/, order/, medication/ if present,
 # operation/, surgery/, demographic/).
 STRICT_ROOT = Path(os.environ.get("STRICT_ROOT", "/path/to/20260630_fu_nc"))

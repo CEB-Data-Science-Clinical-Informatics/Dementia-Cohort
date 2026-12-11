@@ -41,8 +41,9 @@ flowchart LR
 | [`code/harmonization_input.py`](code/harmonization_input.py) | Writes the ICD-10/medication input. `cohort_identification.py` calls it at the end of the strict stage |
 | [`code/harmonize.py`](code/harmonize.py) | The harmonization. It runs on its own, with the two input files as arguments |
 | [`code/cohort_harmonization.py`](code/cohort_harmonization.py) | Runs `harmonize.py` with the folders of `update_config.py` |
-| [`code/flow_plots.py`](code/flow_plots.py) | Draws the flowchart (PNG and editable draw.io file) from the log |
-| [`code/update_config.py`](code/update_config.py) | `MRI_LABELS_FILE` and `HARMONIZED_DIR` |
+| [`code/flow_figures.py`](code/flow_figures.py) | Counts the flowchart boxes from the log, with checks |
+| [`code/flow_plots.py`](code/flow_plots.py) | Draws the flowchart (PNG and editable draw.io file); the database box shows `CENTER_NAME` |
+| [`code/update_config.py`](code/update_config.py) | `CENTER_NAME`, `MRI_LABELS_FILE` and `HARMONIZED_DIR` |
 
 ## Requirements
 
@@ -63,7 +64,8 @@ The script uses no other package. It runs on Windows and Linux.
 python code/cohort_harmonization.py
 ```
 
-5. Read the last lines of `harmonized/harmonization.log`. The line `RESULT: all N checks OK` means that the run is complete and every check passed. N is 16 when the cohort file has `Final Label`, else 15 (13 or 12 with `--notebook`).
+5. Read `harmonized/flowchart_numbers_harmonized.txt`: all CHECKS lines must show `ok`. The picture is `harmonized/flowchart_harmonized.png`.
+6. Read the last lines of `harmonized/harmonization.log`. The line `RESULT: all N checks OK` means that the run is complete and every check passed. N is 16 when the cohort file has `Final Label`, else 15 (13 or 12 with `--notebook`).
 
 `harmonize.py` also runs on its own, for example at the MRI group:
 

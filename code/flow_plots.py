@@ -11,7 +11,7 @@ Each chart is written twice, from one layout:
 
 flow_figures.write_flow() draws all three charts, after it writes the numbers. write_figure() draws the harmonized
 chart straight from harmonization.log (for use without flow_figures.py).
-Standalone: python flow_plots.py <loose|strict|harmonized> <PERIOD>
+Standalone: python flow_plots.py <loose|strict|harmonized> <PERIOD> [center name]
 """
 
 from __future__ import annotations
@@ -23,8 +23,11 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import textwrap
 from datetime import date, timedelta
 from pathlib import Path
+
+CENTER = "Ramathibodi Hospital"    # default; set CENTER_NAME in update_config.py
 
 # Box styles of images/format/flow_diagram.drawio (the ICD-10/medication flowchart).
 STYLE = {
@@ -50,6 +53,11 @@ class Chart:
         self.edges.append(dict(pts=list(pts), arrow=arrow))
 
 
+def db_title(center: str) -> str:
+    """'<center> Database', wrapped to lines of at most 30 characters so it fits the database box."""
+    return "\n".join(textwrap.wrap(f"{center} Database", 30))
+
+
 def n_text(v: int) -> str:
     return f"(n = {v:,})"
 
@@ -64,9 +72,9 @@ def period_text(period: str) -> str:
 
 
 # ----------------------------------------------------------------------------- layouts
-def loose_chart(n: dict[str, int], period: str) -> Chart:
+def loose_chart(n: dict[str, int], period: str, center: str = CENTER) -> Chart:
     c = Chart(1720, 1220)
-    c.add("db", "db", 860, 10, 520, 170, "Ramathibodi Hospital Database", period_text(period) + "\nTentative data", 13)
+    c.add("db", "db", 860, 10, 520, 170, db_title(center), period_text(period) + "\nTentative data", 13)
     c.add("dx", "blue", 400, 290, 420, 110, "Dementia ICD-10 candidates", n_text(n["dx_candidates"]))
     c.add("med", "blue", 1320, 290, 420, 110, "Anti-dementia medication candidates", n_text(n["med_candidates"]))
     c.add("x", "red", 1300, 540, 420, 100, "Exclude if:",
@@ -87,9 +95,9 @@ def loose_chart(n: dict[str, int], period: str) -> Chart:
     return c
 
 
-def strict_chart(n: dict[str, int], period: str) -> Chart:
+def strict_chart(n: dict[str, int], period: str, center: str = CENTER) -> Chart:
     c = Chart(1720, 2200)
-    c.add("db", "db", 590, 10, 400, 170, "Ramathibodi Hospital Database", period_text(period), 13)
+    c.add("db", "db", 590, 10, 400, 170, db_title(center), period_text(period), 13)
     c.add("dx", "blue", 186, 335, 370, 110, "Subjects identified by ICD-10", n_text(n["dx_candidates"]))
     c.add("med", "blue", 995, 335, 400, 110, "Subjects identified by Medication", n_text(n["med_candidates"]))
     c.add("ach", "blue", 810, 630, 296, 130, "Acetylcholinesterase inhibitors", n_text(n["achei_patients"]), 11, False)
@@ -131,10 +139,10 @@ def strict_chart(n: dict[str, int], period: str) -> Chart:
     return c
 
 
-def harmonized_chart(n: dict[str, int], period: str) -> Chart:
+def harmonized_chart(n: dict[str, int], period: str, center: str = CENTER) -> Chart:
     A, B, C = 420, 1100, 1620          # columns: MRI only, both files, ICD-10/medication only
     c = Chart(1840, 1550)
-    c.add("db", "db", 1010, 10, 440, 150, "Ramathibodi Hospital Database", period_text(period), 13)
+    c.add("db", "db", 1010, 10, 440, 150, db_title(center), period_text(period), 13)
     c.add("mri", "blue", 640, 260, 380, 90, "Subjects with a brain MRI", n_text(n["mri"]))
     c.add("coh", "blue", 1380, 260, 440, 90, "Dementia cohort (ICD-10/Medication)", n_text(n["cohort"]))
     c.add("mo", "blue", A, 450, 300, 90, "MRI Only", n_text(n["mri_only"]))
@@ -233,7 +241,7 @@ def svg(c: Chart) -> str:
             out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" fill="{s["fill"]}" '
                        f'stroke="{s["stroke"]}" stroke-width="2"/>')
         fs = b["size"] * 1.8
-        lines = [(b["title"], b["bold"])] + [(t, False) for t in b["sub"]]
+        lines = [(t, b["bold"]) for t in b["title"].split("\n")] + [(t, False) for t in b["sub"]]
         step = fs * 1.25
         top = y + h / 2 + (10 if b["kind"] == "db" else 0) - step * (len(lines) - 1) / 2 + fs * 0.35
         for k, (t, bold) in enumerate(lines):
@@ -254,8 +262,9 @@ def drawio(c: Chart) -> str:
             style = (f"rounded=1;whiteSpace=wrap;html=1;fillColor={STYLE[k]['fill']};strokeColor={STYLE[k]['stroke']};"
                      f"fontSize={b['size']};" + ("fontStyle=1;" if b["bold"] else ""))
         sub = "<br>".join(html.escape(t) for t in b["sub"])
-        value = (f'{html.escape(b["title"])}<div><span style="font-weight: normal;">{sub}</span></div>'
-                 if b["bold"] else f"{html.escape(b['title'])}<br>{sub}")
+        title = "<br>".join(html.escape(t) for t in b["title"].split("\n"))
+        value = (f'{title}<div><span style="font-weight: normal;">{sub}</span></div>'
+                 if b["bold"] else f"{title}<br>{sub}")
         cells.append(f'<mxCell id="{b["id"]}" value="{html.escape(value)}" style="{style}" vertex="1" parent="1">'
                      f'<mxGeometry x="{b["x"]/2}" y="{b["y"]/2}" width="{b["w"]/2}" height="{b["h"]/2}" as="geometry"/></mxCell>')
     for i, ed in enumerate(c.edges):
@@ -287,27 +296,25 @@ def write_chart(c: Chart, out: Path) -> None:
     print(f"flowchart: {out.with_suffix('.png')} (+ .drawio)")
 
 
-def draw_flow(stage: str, stage_dir: Path, period: str) -> None:
-    """Loose or strict chart from the flow_numbers csv that flow_figures.write_flow() just wrote."""
-    if stage == "loose":
-        n = csv_numbers(stage_dir / "flow_numbers_loose.csv", "new")
-        write_chart(loose_chart(n, period), stage_dir / "flowchart_loose")
-    elif stage == "harmonized":
-        n = csv_numbers(stage_dir / "flow_numbers_harmonized.csv", "combined")
-        write_chart(harmonized_chart(n, f"2010-{period.split('-')[-1]}"), stage_dir / "flowchart_harmonized")
-    else:
-        n = csv_numbers(stage_dir / "flow_numbers_strict.csv", "combined")
-        write_chart(strict_chart(n, f"2010-{period.split('-')[-1]}"), stage_dir / "flowchart_strict")
+def draw_flow(stage: str, stage_dir: Path, period: str, center: str = CENTER) -> None:
+    """Chart of one stage from the flow_numbers csv that flow_figures.write_flow() just wrote.
+
+    period: the window shown on the database box, e.g. '202601-202606' (loose chunk) or '2010-202606' (cohort).
+    """
+    column = "new" if stage == "loose" else "combined"
+    n = csv_numbers(stage_dir / f"flow_numbers_{stage}.csv", column)
+    chart = {"loose": loose_chart, "strict": strict_chart, "harmonized": harmonized_chart}[stage]
+    write_chart(chart(n, period, center), stage_dir / f"flowchart_{stage}")
 
 
-def write_figure(harm_dir: Path, period: str) -> None:
-    """Harmonized chart from harmonization.log."""
-    cohort_period = f"2010-{period.split('-')[-1]}"      # the harmonized cohort covers 2010 to the period end
-    write_chart(harmonized_chart(log_numbers(harm_dir / "harmonization.log"), cohort_period),
+def write_figure(harm_dir: Path, period: str, center: str = CENTER) -> None:
+    """Harmonized chart straight from harmonization.log (without flow_figures.py)."""
+    write_chart(harmonized_chart(log_numbers(harm_dir / "harmonization.log"), period, center),
                 harm_dir / "flowchart_harmonized")
 
 
 if __name__ == "__main__":
     stage, period = sys.argv[1], sys.argv[2]
     root = Path(__file__).resolve().parents[2] / "data" / "identification" / period
-    draw_flow(stage, root / stage, period)
+    shown = period if stage == "loose" else f"2010-{period.split('-')[-1]}"
+    draw_flow(stage, root / stage, shown, sys.argv[3] if len(sys.argv) > 3 else CENTER)

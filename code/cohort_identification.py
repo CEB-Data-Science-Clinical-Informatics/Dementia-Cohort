@@ -1397,6 +1397,13 @@ print(tabulate(subtype_transition, headers="keys", tablefmt="github", showindex=
 # | Column Total      |       16686 | 5223          | 1391         | 24          | 252          | 76          | 81          | 1415          | 2213          | 2722                | 3289                |
 
 # =============================================================================
+# Flowchart numbers and picture: flowchart_numbers_strict.txt, flowchart_strict.png (+ .drawio)
+# =============================================================================
+from flow_figures import write_flow
+
+write_flow("strict")
+
+# =============================================================================
 # Input for the MRI subtype harmonization: dementia_mri_harmonization_input.parquet
 # =============================================================================
 from harmonization_input import write_harmonization_input
