@@ -80,6 +80,8 @@ After the strict stage, the cohort team sends the ICD-10/medication cohort to th
 
 The 2010-2025/12 harmonized cohort has 21,282 patients with dementia. The document [mri_harmonization.md](mri_harmonization.md) gives the rules, three decisions of the cohort team (D1 to D3), de-identified worked examples and the results.
 
+The slide deck [presentation/approach1_walkthrough.html](presentation/approach1_walkthrough.html) shows the method step by step with the same eight example patients. Download the file and open it in a web browser. Use the arrow keys to move between the slides.
+
 ---
 
 ## Supplementary

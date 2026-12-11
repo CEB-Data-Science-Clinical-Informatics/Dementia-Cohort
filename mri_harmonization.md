@@ -177,7 +177,7 @@ This section follows one patient for each rule through the six stages of the scr
 | 5 | The cumulative label over the history | `harmonized_events.parquet` (`Approach_1_Diagnosis`) |
 | 6 | The patient in the final output | `harmonized_cohort_wide.parquet` |
 
-The examples come from real patients of the 2010-2025 run, de-identified. Their IDs are replaced with P1 to P8. All dates of one patient are moved by the same random number of days, so the days between the events stay the same. The script made every table of stages 3 to 6.
+The slide deck [presentation/approach1_walkthrough.html](presentation/approach1_walkthrough.html) shows the same examples as timelines. The examples come from real patients of the 2010-2025 run, de-identified. Their IDs are replaced with P1 to P8. All dates of one patient are moved by the same random number of days, so the days between the events stay the same. The script made every table of stages 3 to 6.
 
 In stage 3, "Clinical label" is the cumulative clinical label on the event date. "MRI subtype" is the cumulative MRI state on the scan date: it includes the subtypes of the earlier scans of the patient.
 
