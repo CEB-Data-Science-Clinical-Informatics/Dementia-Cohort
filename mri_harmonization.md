@@ -41,7 +41,7 @@ flowchart LR
 | [`code/harmonization_input.py`](code/harmonization_input.py) | Writes the ICD-10/medication input. `cohort_identification.py` calls it at the end of the strict stage |
 | [`code/harmonize.py`](code/harmonize.py) | The harmonization. It runs on its own, with the two input files as arguments |
 | [`code/cohort_harmonization.py`](code/cohort_harmonization.py) | Runs `harmonize.py` with the folders of `update_config.py` |
-| [`code/harmonization_figure.py`](code/harmonization_figure.py) | Draws the flowchart (PNG and editable draw.io file) from the log |
+| [`code/flow_plots.py`](code/flow_plots.py) | Draws the flowchart (PNG and editable draw.io file) from the log |
 | [`code/update_config.py`](code/update_config.py) | `MRI_LABELS_FILE` and `HARMONIZED_DIR` |
 
 ## Requirements

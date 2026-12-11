@@ -61,7 +61,7 @@ The example code used in CEB data warehouse can be found in the code folder.
 |Harmonization input|ICD-10/medication input for the MRI subtype harmonization (called at the end of cohort identification)|[here](code/harmonization_input.py)|
 |Subtype harmonization|Approach 1 harmonization of the ICD-10/medication cohort and the MRI report labels|[here](code/harmonize.py)|
 |Harmonization runner|Runs the harmonization with the folders of the settings file|[here](code/cohort_harmonization.py)|
-|Harmonization flowchart|Draws the harmonization flowchart from the log|[here](code/harmonization_figure.py)|
+|Flowchart pictures|Draws the flowchart pictures (PNG and draw.io); the harmonization runner uses it|[here](code/flow_plots.py)|
 
 #### Maplist
 

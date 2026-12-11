@@ -21,7 +21,7 @@ import sys
 
 from update_config import COHORT_START_DATE, END_DATE, HARMONIZED_DIR, MRI_LABELS_FILE, STRICT_DIR
 from harmonization_input import OUTPUT_NAME, write_harmonization_input
-from harmonization_figure import write_figure
+from flow_plots import write_figure
 import harmonize
 
 PERIOD = f"{COHORT_START_DATE:%Y}-{END_DATE:%Y%m}"
